@@ -216,6 +216,9 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const auth = authenticateRequest(req);
+    // Operational console and authentication pages are not search landing pages.
+    // Keep them crawlable so Google can observe the noindex response.
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
     if (req.method === 'GET' && url.pathname === '/api/health') {
       const status = authStatus();
